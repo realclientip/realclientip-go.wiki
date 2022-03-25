@@ -1,1 +1,1 @@
-Welcome to the realclientip-go wiki!
+[Information about single-IP headers](https://github.com/realclientip/realclientip-go/wiki/Single-IP-Headers)
