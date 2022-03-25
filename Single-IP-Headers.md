@@ -1,6 +1,6 @@
 Terminology:
 
-**Client socket IP**: The IP address of the client connecting directly to the first reverse proxy (i.e., to the cloud provider's edge). This is a trustworthy value.
+**Client socket IP**: The IP address of the client connecting directly to the first reverse proxy (e.g., to the cloud provider's edge). This is a trustworthy value.
 
 ## Cloudflare
 
@@ -35,3 +35,16 @@ https://developer.fastly.com/reference/http/http-headers/Fastly-Client-IP/
 `True-Client-IP` gets the leftmost, untrustworthy `X-Forwarded-For` IP address. It also does not get replaced if the header is already present in the request. It is trivially spoofable.
 
 https://community.akamai.com/customers/s/article/Difference-Between-Akamai-True-Client-IP-header-and-Default-X-Forwarded-For
+
+## Others
+
+`X-Real-IP` is a common single-IP header. It seems to be used often with Nginx. [ngx_http_realip_module](https://nginx.org/en/docs/http/ngx_http_realip_module.html) can be used to set derive it from `X-Forwarded-For` using a rightmost-trusted-range strategy like:
+```
+set_real_ip_from  192.168.0.0/16;
+real_ip_header    X-Forwarded-For;
+real_ip_recursive on;
+proxy_set_header  X-Real-IP $remote_addr;
+```
+(That config is not test _at all_. Someone who knows Nginx should check it.)
+
+`X-Client-IP` is used in the Apache server [mod_remoteip](https://httpd.apache.org/docs/current/mod/mod_remoteip.html) docs, but it seems to be configurable.
